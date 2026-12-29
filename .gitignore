@@ -10,4 +10,5 @@ android/local.properties
 
 # Signing keys (do not commit private keys to public repos if customized)
 scripts/*.jks
+dist/*.zip
 !dist/Midad-v1.0.0.apk
