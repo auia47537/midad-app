@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="مِداد — مساحة عملك الذكية للملاحظات والمستندات وإدارة المهام والقواعد." />
+  <meta name="theme-color" content="#FFFFFF" id="metaThemeColor" />
+  <title>مِداد — Midad Workspace</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-header">
+        <button id="workspaceBtn" class="workspace-switcher" type="button" title="Midad Workspace">
+          <img src="assets/logo-mark.png" alt="Midad" class="brand-logo-mark" />
+          <div class="workspace-meta">
+            <span class="workspace-name" data-i18n="appName">مِداد</span>
+            <span class="workspace-plan" data-i18n="workspaceSubtitle">مساحة عملك الشخصية</span>
+          </div>
+        </button>
+        <button id="collapseSidebarBtn" class="icon-btn sidebar-collapse-btn" type="button" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Quick Actions -->
+      <nav class="sidebar-quick-actions">
+        <button id="openSearchBtn" class="sidebar-action-item" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span data-i18n="search">بحث سريع</span>
+          <kbd class="kbd-hint">⌘K</kbd>
+        </button>
+        <button id="openTemplatesBtn" class="sidebar-action-item" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-i18n="templates">القوالب</span>
+        </button>
+        <button id="openSettingsBtn" class="sidebar-action-item" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="settingsBackup">الإعدادات والنسخ الاحتياطي</span>
+        </button>
+      </nav>
+
+      <!-- Scrollable Tree Area -->
+      <div class="sidebar-scroll">
+        <!-- Favorites -->
+        <section id="favoritesSection" class="sidebar-section hidden">
+          <div class="sidebar-section-label" data-i18n="favorites">المفضلة</div>
+          <div id="favoritesList" class="page-tree"></div>
+        </section>
+
+        <!-- Private Pages -->
+        <section class="sidebar-section">
+          <div class="sidebar-section-header">
+            <span class="sidebar-section-label" data-i18n="privatePages">الصفحات الخاصة</span>
+            <button id="sidebarAddPageBtn" class="icon-btn icon-btn-xs" type="button" data-i18n-title="newPage" title="صفحة جديدة">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+          <div id="pageTree" class="page-tree"></div>
+        </section>
+
+        <!-- Trash shortcut -->
+        <section class="sidebar-section sidebar-section-compact">
+          <button id="openTrashBtn" class="sidebar-action-item" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            <span data-i18n="trash">سلة المهملات</span>
+            <span id="trashCountBadge" class="count-pill hidden">0</span>
+          </button>
+          <button id="newDatabaseBtn" class="sidebar-action-item" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <span data-i18n="newDatabase">جدول مهام جديد</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button id="newPageFooterBtn" class="sidebar-new-page-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span data-i18n="newPage">صفحة جديدة</span>
+        </button>
+        <div class="sidebar-footer-controls">
+          <button id="toggleThemeBtn" class="chip-btn" type="button" title="Toggle theme">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">ليلي</span>
+          </button>
+          <button id="toggleLangBtn" class="chip-btn" type="button" title="Switch language">
+            <span>🌐</span>
+            <span id="langLabel">EN</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-start">
+          <button id="openSidebarBtn" class="icon-btn" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div id="breadcrumbs" class="breadcrumbs"></div>
+        </div>
+        <div class="topbar-end">
+          <span id="saveIndicator" class="save-indicator" aria-live="polite"></span>
+          <button id="undoBtn" class="icon-btn desktop-only" type="button" data-i18n-title="undo" title="تراجع">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          </button>
+          <button id="redoBtn" class="icon-btn desktop-only" type="button" data-i18n-title="redo" title="إعادة">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+          </button>
+          <button id="topbarSearchBtn" class="icon-btn mobile-only" type="button" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <button id="sharePageBtn" class="icon-btn" type="button" data-i18n-title="shareExport" title="مشاركة وتصدير">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
+          <button id="favoriteToggleBtn" class="icon-btn" type="button" data-i18n-title="favorite" title="إضافة للمفضلة">
+            <svg id="favoriteStarSvg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+          <button id="pageOptionsBtn" class="icon-btn" type="button" data-i18n-title="pageOptions" title="خيارات الصفحة">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Editor Viewport -->
+      <div id="editorScroll" class="editor-scroll">
+        <!-- Page Cover -->
+        <div id="pageCover" class="page-cover hidden">
+          <div id="pageCoverBg" class="page-cover-bg"></div>
+          <div class="page-cover-actions">
+            <button id="changeCoverBtn" class="cover-action-btn" type="button" data-i18n="changeCover">تغيير الغلاف</button>
+            <button id="removeCoverBtn" class="cover-action-btn" type="button" data-i18n="remove">إزالة</button>
+          </div>
+        </div>
+
+        <!-- Page Container -->
+        <article id="pageContainer" class="page-container">
+          <!-- Page Meta Controls (hover on desktop, always subtle on mobile) -->
+          <div id="pageMetaControls" class="page-meta-controls">
+            <button id="addIconBtn" class="meta-btn" type="button">
+              <span>😊</span> <span data-i18n="addIcon">إضافة أيقونة</span>
+            </button>
+            <button id="addCoverBtn" class="meta-btn" type="button">
+              <span>🖼️</span> <span data-i18n="addCover">إضافة غلاف</span>
+            </button>
+            <button id="addSubtitleBtn" class="meta-btn" type="button">
+              <span>🏷️</span> <span data-i18n="addDescription">إضافة وصف</span>
+            </button>
+          </div>
+
+          <!-- Icon & Title -->
+          <div class="page-header-block">
+            <button id="pageEmojiBtn" class="page-emoji-btn hidden" type="button" title="Change icon"></button>
+            <h1 id="pageTitle" class="page-title" contenteditable="true" spellcheck="false" data-placeholder="بدون عنوان"></h1>
+            <p id="pageDescription" class="page-description hidden" contenteditable="true" spellcheck="false" data-placeholder="أضف وصفاً قصيراً للصفحة..."></p>
+            <div id="pageStatsRow" class="page-stats-row"></div>
+          </div>
+
+          <!-- Content Area: Blocks Editor or Full-Page Database -->
+          <div id="blocksList" class="blocks-list"></div>
+
+          <!-- Empty tap zone below blocks to add a new block easily -->
+          <div id="editorTailTap" class="editor-tail-tap" role="button" tabindex="0" aria-label="Click to add block">
+            <span class="tail-hint" data-i18n="tailHint">اضغط هنا لإضافة فقرة جديدة أو اكتب / لفتح قائمة الأوامر</span>
+          </div>
+
+          <!-- Subpages inline cards -->
+          <section id="subpagesBar" class="subpages-bar hidden">
+            <div class="subpages-bar-label" data-i18n="subpages">صفحات فرعية</div>
+            <div id="subpagesList" class="subpages-list"></div>
+          </section>
+        </article>
+      </div>
+
+      <!-- Sticky Mobile Bottom Toolbar -->
+      <div id="mobileToolbar" class="mobile-toolbar" role="toolbar" aria-label="Editor actions">
+        <button class="mt-btn" data-maction="slash" type="button" title="Commands">
+          <span class="mt-glyph">/</span>
+        </button>
+        <button class="mt-btn" data-maction="todo" type="button" title="To-do">
+          <span>☑</span>
+        </button>
+        <button class="mt-btn" data-maction="h2" type="button" title="Heading">
+          <span class="mt-glyph">H</span>
+        </button>
+        <button class="mt-btn" data-maction="bullet" type="button" title="Bullet list">
+          <span>•</span>
+        </button>
+        <button class="mt-btn" data-maction="bold" type="button" title="Bold">
+          <strong>B</strong>
+        </button>
+        <button class="mt-btn" data-maction="italic" type="button" title="Italic">
+          <em>I</em>
+        </button>
+        <button class="mt-btn" data-maction="callout" type="button" title="Callout">
+          <span>💡</span>
+        </button>
+        <button class="mt-btn" data-maction="up" type="button" title="Move up">
+          <span>↑</span>
+        </button>
+        <button class="mt-btn" data-maction="down" type="button" title="Move down">
+          <span>↓</span>
+        </button>
+        <button class="mt-btn" data-maction="addBlock" type="button" title="Add block">
+          <span>＋</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Slash Command Menu -->
+  <div id="slashMenu" class="popover-menu slash-menu hidden" role="listbox" aria-label="Insert block">
+    <div class="slash-menu-header" data-i18n="basicBlocks">الكتل الأساسية</div>
+    <div id="slashMenuList" class="slash-menu-list"></div>
+  </div>
+
+  <!-- Floating Text Formatting Toolbar -->
+  <div id="inlineToolbar" class="inline-toolbar hidden" role="toolbar" aria-label="Text formatting">
+    <button type="button" data-fmt="bold" title="Bold"><strong>B</strong></button>
+    <button type="button" data-fmt="italic" title="Italic"><em>I</em></button>
+    <button type="button" data-fmt="underline" title="Underline"><u>U</u></button>
+    <button type="button" data-fmt="strikeThrough" title="Strikethrough"><s>S</s></button>
+    <button type="button" data-fmt="code" title="Code"><code>&lt;/&gt;</code></button>
+    <button type="button" data-fmt="highlight" title="Highlight"><span class="hl-swatch">A</span></button>
+    <button type="button" data-fmt="link" title="Link">🔗</button>
+    <span class="toolbar-divider"></span>
+    <button type="button" data-fmt="color" title="Text color">🎨</button>
+    <button type="button" data-fmt="clear" title="Clear">⌫</button>
+  </div>
+
+  <!-- Block Context Menu (for ⋮⋮ click) -->
+  <div id="blockMenu" class="popover-menu block-menu hidden">
+    <button type="button" data-baction="duplicate"><span>📄</span><span data-i18n="duplicate">تكرار الكتلة</span></button>
+    <button type="button" data-baction="turn-text"><span>¶</span><span data-i18n="turnIntoText">تحويل إلى نص</span></button>
+    <button type="button" data-baction="turn-h2"><span>H2</span><span data-i18n="turnIntoH2">تحويل إلى عنوان</span></button>
+    <button type="button" data-baction="turn-todo"><span>☑</span><span data-i18n="turnIntoTodo">تحويل إلى مهمة</span></button>
+    <button type="button" data-baction="turn-callout"><span>💡</span><span data-i18n="turnIntoCallout">تحويل إلى تنبيه</span></button>
+    <button type="button" data-baction="move-up"><span>⬆️</span><span data-i18n="moveUp">تحريك للأعلى</span></button>
+    <button type="button" data-baction="move-down"><span>⬇️</span><span data-i18n="moveDown">تحريك للأسفل</span></button>
+    <div class="menu-divider"></div>
+    <button type="button" data-baction="delete" class="danger-item"><span>🗑️</span><span data-i18n="delete">حذف</span></button>
+  </div>
+
+  <!-- Page Options Popover (•••) -->
+  <div id="pageOptionsMenu" class="popover-menu page-options-menu hidden">
+    <div class="menu-section-label" data-i18n="fontStyle">نوع الخط</div>
+    <div class="font-picker-row">
+      <button type="button" class="font-choice" data-font="sans">
+        <span class="font-sample font-sans">أب</span>
+        <span data-i18n="fontSans">افتراضي</span>
+      </button>
+      <button type="button" class="font-choice" data-font="serif">
+        <span class="font-sample font-serif">أب</span>
+        <span data-i18n="fontSerif">كلاسيكي</span>
+      </button>
+      <button type="button" class="font-choice" data-font="mono">
+        <span class="font-sample font-mono">أب</span>
+        <span data-i18n="fontMono">أحادي</span>
+      </button>
+    </div>
+    <div class="menu-divider"></div>
+    <button type="button" class="toggle-menu-row" data-paction="smallText">
+      <span data-i18n="smallText">خط صغير</span>
+      <span class="switch-pill" id="smallTextSwitch"></span>
+    </button>
+    <button type="button" class="toggle-menu-row" data-paction="fullWidth">
+      <span data-i18n="fullWidth">عرض كامل</span>
+      <span class="switch-pill" id="fullWidthSwitch"></span>
+    </button>
+    <button type="button" class="toggle-menu-row" data-paction="locked">
+      <span data-i18n="lockPage">قفل الصفحة</span>
+      <span class="switch-pill" id="lockedSwitch"></span>
+    </button>
+    <div class="menu-divider"></div>
+    <button type="button" data-paction="addSubpage"><span>＋</span><span data-i18n="addSubpage">إضافة صفحة فرعية</span></button>
+    <button type="button" data-paction="duplicatePage"><span>📋</span><span data-i18n="duplicatePage">نسخ الصفحة</span></button>
+    <button type="button" data-paction="exportMd"><span>⬇️</span><span data-i18n="exportMarkdown">تصدير Markdown</span></button>
+    <button type="button" data-paction="exportHtml"><span>🌐</span><span data-i18n="exportHtml">تصدير HTML</span></button>
+    <div class="menu-divider"></div>
+    <button type="button" data-paction="trashPage" class="danger-item"><span>🗑️</span><span data-i18n="moveToTrash">نقل لسلة المهملات</span></button>
+  </div>
+
+  <!-- Emoji Picker Popover -->
+  <div id="emojiPicker" class="popover-menu emoji-picker hidden">
+    <div class="emoji-picker-head">
+      <span data-i18n="chooseIcon">اختر أيقونة</span>
+      <button type="button" id="removeEmojiBtn" class="text-btn" data-i18n="remove">إزالة</button>
+    </div>
+    <div id="emojiGrid" class="emoji-grid"></div>
+  </div>
+
+  <!-- Cover Picker Modal -->
+  <div id="coverModal" class="modal-overlay hidden">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h2 data-i18n="chooseCover">اختيار غلاف للصفحة</h2>
+        <button class="icon-btn modal-close" data-close="coverModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cover-upload-row">
+          <label class="secondary-btn file-label">
+            <span>📁</span>
+            <span data-i18n="uploadImage">رفع صورة من الجهاز</span>
+            <input type="file" id="coverFileInput" accept="image/*" hidden />
+          </label>
+          <button type="button" id="coverRemoveModalBtn" class="secondary-btn" data-i18n="removeCover">إزالة الغلاف</button>
+        </div>
+        <div id="coverGrid" class="cover-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Search Modal (Ctrl+K) -->
+  <div id="searchModal" class="modal-overlay hidden">
+    <div class="modal-card modal-search">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث في الصفحات والملاحظات والمهام..." />
+        <button class="icon-btn modal-close" data-close="searchModal" type="button">✕</button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Templates Gallery Modal -->
+  <div id="templatesModal" class="modal-overlay hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 data-i18n="templatesGallery">مكتبة القوالب الجاهزة</h2>
+        <button class="icon-btn modal-close" data-close="templatesModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="templatesGrid" class="templates-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trash Modal -->
+  <div id="trashModal" class="modal-overlay hidden">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h2 data-i18n="trash">سلة المهملات</h2>
+        <div class="modal-header-actions">
+          <button id="emptyTrashBtn" class="text-btn danger-text" type="button" data-i18n="emptyTrash">إفراغ السلة</button>
+          <button class="icon-btn modal-close" data-close="trashModal" type="button">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="trashList" class="trash-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div id="settingsModal" class="modal-overlay hidden">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h2 data-i18n="settingsBackup">الإعدادات والنسخ الاحتياطي</h2>
+        <button class="icon-btn modal-close" data-close="settingsModal" type="button">✕</button>
+      </div>
+      <div class="modal-body settings-body">
+        <div class="about-brand-card">
+          <img src="assets/logo.png" alt="Midad Logo" class="about-logo" />
+          <div>
+            <h3><span data-i18n="appName">مِداد</span> — Midad</h3>
+            <p data-i18n="aboutText">مساحة عمل متكاملة للملاحظات والمهام وقواعد البيانات تعمل بالكامل بدون إنترنت.</p>
+            <span class="version-badge">v1.0.0</span>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h4 data-i18n="appearance">المظهر واللغة</h4>
+          <div class="settings-row">
+            <span data-i18n="themeSetting">الوضع الليلي / النهاري</span>
+            <button id="settingsThemeBtn" class="secondary-btn" type="button"></button>
+          </div>
+          <div class="settings-row">
+            <span data-i18n="languageSetting">لغة الواجهة</span>
+            <button id="settingsLangBtn" class="secondary-btn" type="button"></button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h4 data-i18n="backupRestore">النسخ الاحتياطي والاستعادة</h4>
+          <div class="settings-actions-grid">
+            <button id="exportJsonBtn" class="primary-btn" type="button">
+              <span>💾</span> <span data-i18n="exportBackup">تصدير نسخة JSON</span>
+            </button>
+            <label class="secondary-btn file-label">
+              <span>📥</span> <span data-i18n="importBackup">استيراد نسخة JSON</span>
+              <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+            </label>
+          </div>
+          <div class="settings-row danger-row">
+            <span data-i18n="resetWorkspaceLabel">إعادة ضبط مساحة العمل للبيانات الافتراضية</span>
+            <button id="resetWorkspaceBtn" class="danger-btn" type="button" data-i18n="resetBtn">إعادة ضبط</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for Image Blocks -->
+  <input type="file" id="blockImageInput" accept="image/*" hidden />
+
+  <!-- Toast Notifications -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

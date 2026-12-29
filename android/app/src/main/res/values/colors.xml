@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="midad_paper">#FFFFFF</color>
+    <color name="midad_warm_bg">#F7F6F3</color>
+    <color name="midad_dark_bg">#191919</color>
+    <color name="midad_accent">#2383E2</color>
+</resources>
